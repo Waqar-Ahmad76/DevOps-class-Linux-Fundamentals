@@ -271,3 +271,280 @@ ubuntu@ip-172-31-33-219:/var/log$ cd
 ubuntu@ip-172-31-33-219:~$ pwd
 /home/ubuntu
 ```
+
+# Task 3: Terminal, Shell, CLI, and Command Structure
+
+---
+
+## Step 3.1: Identify Your Terminal and Shell
+
+```bash
+$ tty
+/dev/pts/0
+
+$ echo $0
+-bash
+
+$ echo $SHELL
+/bin/bash
+
+$ ps -p $$
+    PID TTY          TIME CMD
+   1344 pts/0    00:00:00 bash
+```
+
+---
+
+## Step 3.2: List the Shells Installed on the System
+
+```bash
+$ cat /etc/shells
+# /etc/shells: valid login shells
+/bin/sh
+/usr/bin/sh
+/bin/bash
+/usr/bin/bash
+/bin/rbash
+/usr/bin/rbash
+/usr/bin/dash
+/usr/bin/screen
+/usr/bin/tmux
+```
+
+---
+
+## Step 3.3: Prepare Files, Then Run the Slide's `pwd`, `ls`, and `whoami` Example
+
+```bash
+ubuntu@ip-172-31-33-219:~$ mkdir Documents projects
+ubuntu@ip-172-31-33-219:~$ touch notes.txt
+ubuntu@ip-172-31-33-219:~$ pwd
+/home/ubuntu
+ubuntu@ip-172-31-33-219:~$ ls
+Documents  notes.txt  projects
+ubuntu@ip-172-31-33-219:~$ whoami
+ubuntu
+```
+
+---
+
+## Step 3.4: Break a Command Into Its Three Parts
+
+```bash
+$ ls -l /home
+total 4
+drwxr-x--- 6 ubuntu ubuntu 4096 Dec  4 19:46 ubuntu
+```
+
+| Part | Value | Role |
+| :--- | :--- | :--- |
+| **Command** | `ls` | The program to execute |
+| **Option** | `-l` | Displays detailed information |
+| **Argument** | `/home` | The target directory |
+
+---
+
+## Step 3.5: Test the Structure Rules
+
+* **Commands and options are case-sensitive:**
+
+```bash
+$ LS
+LS: command not found
+```
+
+* **Spaces separate arguments (this command has two arguments):**
+
+```bash
+$ ls -l /etc/hostname /etc/hosts
+-rw-r--r-- 1 root root  17 Dec  4 19:26 /etc/hostname
+-rw-r--r-- 1 root root 221 Nov 27 01:40 /etc/hosts
+```
+
+* **Options can be combined (these two commands give identical output):**
+
+```bash
+$ ls -l -a ~
+total 36
+drwxr-x--- 6 ubuntu ubuntu 4096 Dec  4 19:46 .
+drwxr-xr-x 3 root   root   4096 Dec  4 19:26 ..
+-rw-r--r-- 1 ubuntu ubuntu  220 Feb 13  2026 .bash_logout
+-rw-r--r-- 1 ubuntu ubuntu 3771 Feb 13  2026 .bashrc
+drwx------ 2 ubuntu ubuntu 4096 Dec  4 19:29 .cache
+-rw-r--r-- 1 ubuntu ubuntu  807 Feb 13  2026 .profile
+drwx------ 2 ubuntu ubuntu 4096 Dec  4 19:26 .ssh
+drwxrwxr-x 2 ubuntu ubuntu 4096 Dec  4 19:46 Documents
+-rw-rw-r-- 1 ubuntu ubuntu    0 Dec  4 19:46 notes.txt
+drwxrwxr-x 2 ubuntu ubuntu 4096 Dec  4 19:46 projects
+
+ubuntu@ip-172-31-33-219:~$ ls -la ~
+total 36
+drwxr-x--- 6 ubuntu ubuntu 4096 Dec  4 19:46 .
+drwxr-xr-x 3 root   root   4096 Dec  4 19:26 ..
+-rw-r--r-- 1 ubuntu ubuntu  220 Feb 13  2026 .bash_logout
+-rw-r--r-- 1 ubuntu ubuntu 3771 Feb 13  2026 .bashrc
+drwx------ 2 ubuntu ubuntu 4096 Dec  4 19:29 .cache
+-rw-r--r-- 1 ubuntu ubuntu  807 Feb 13  2026 .profile
+drwx------ 2 ubuntu ubuntu 4096 Dec  4 19:26 .ssh
+drwxrwxr-x 2 ubuntu ubuntu 4096 Dec  4 19:46 Documents
+-rw-rw-r-- 1 ubuntu ubuntu    0 Dec  4 19:46 notes.txt
+drwxrwxr-x 2 ubuntu ubuntu 4096 Dec  4 19:46 projects
+```
+
+---
+
+## Step 3.6: Use the CLI to Chain Administrative Tasks
+
+```bash
+$ whoami && pwd && date
+ubuntu
+/home/ubuntu
+Fri Dec  4 19:51:19 UTC 2026
+```
+
+---
+
+# Task 4: Practical Lab – CLI Navigation and File Paths
+
+**Objective:** Use `pwd`, `ls`, `cd`, `clear`, and `history` to move around the file system with absolute paths, relative paths, and the special path symbols.
+
+---
+
+## Step 4.1: Identify the Current Location (`pwd`)
+
+```bash
+$ cd ~
+ubuntu@ip-172-31-33-219:~$ pwd
+/home/ubuntu
+```
+
+---
+
+## Step 4.2: List Directory Contents (`ls` and Its Options)
+
+```bash
+$ ls
+Documents  notes.txt  projects
+
+ubuntu@ip-172-31-33-219:~$ ls -l
+total 8
+drwxrwxr-x 2 ubuntu ubuntu 4096 Dec  4 19:46 Documents
+-rw-rw-r-- 1 ubuntu ubuntu    0 Dec  4 19:46 notes.txt
+drwxrwxr-x 2 ubuntu ubuntu 4096 Dec  4 19:46 projects
+
+ubuntu@ip-172-31-33-219:~$ ls -a
+.  ..  .bash_logout  .bashrc  .cache  .profile  .ssh  Documents  notes.txt  projects
+```
+
+Human-readable sizes and the combined detailed listing with hidden files:
+
+```bash
+$ ls -lh /var/log/auth.log /var/log/syslog
+-rw-r----- 1 syslog adm 5.3K Dec  4 19:31 /var/log/auth.log
+-rw-r----- 1 syslog adm 147K Dec  4 19:50 /var/log/syslog
+
+$ ls -la ~ | head -n 4
+total 36
+drwxr-x--- 6 ubuntu ubuntu 4096 Dec  4 19:46 .
+drwxr-xr-x 3 root   root   4096 Dec  4 19:26 ..
+-rw-r--r-- 1 ubuntu ubuntu  220 Feb 13  2026 .bash_logout
+```
+
+| Option | Effect |
+| :--- | :--- |
+| `ls -l` | Detailed listing |
+| `ls -a` | Shows hidden files (names starting with a dot) |
+| `ls -lh` | Detailed listing with human-readable sizes (`K`, `M`, `G`) |
+| `ls -la` | Detailed listing including hidden files |
+
+---
+
+## Step 4.3: Navigate to the Home Directory (`cd ~`)
+
+```bash
+$ cd /var/log
+ubuntu@ip-172-31-33-219:/var/log$ cd ~
+ubuntu@ip-172-31-33-219:~$ pwd
+/home/ubuntu
+```
+
+---
+
+## Step 4.4: Navigate to the Root Directory (`cd /`)
+
+```bash
+$ cd /
+ubuntu@ip-172-31-33-219:/$
+```
+
+---
+
+## Step 4.5: Return to the Previous Directory (`cd -`)
+
+```bash
+$ cd -
+/home/ubuntu
+$ pwd
+/home/ubuntu
+```
+
+---
+
+## Step 4.6: Use the Parent and Current Directory Symbols
+
+```bash
+$ cd /var/log
+ubuntu@ip-172-31-33-219:/var/log$ cd ..
+ubuntu@ip-172-31-33-219:/var$ pwd
+/var
+ubuntu@ip-172-31-33-219:/var$ cd .
+ubuntu@ip-172-31-33-219:/var$ pwd
+/var
+```
+
+| Symbol | Meaning | Tested In |
+| :--- | :--- | :--- |
+| `/` | Root directory | Step 4.4 |
+| `.` | Current directory | Step 4.6 |
+| `..` | Parent directory | Step 4.6 |
+| `~` | Current user's home directory | Step 4.3 |
+| `-` | Previous working directory | Step 4.5 |
+
+---
+
+## Step 4.7: Compare Absolute and Relative Paths
+
+An **absolute path** starts at `/` and works from anywhere. A **relative path** starts from your current directory and never begins with `/`.
+
+```bash
+$ cd /home/ubuntu/Documents/
+ubuntu@ip-172-31-33-219:~/Documents$ pwd
+/home/ubuntu/Documents
+ubuntu@ip-172-31-33-219:~/Documents$ cd ..
+ubuntu@ip-172-31-33-219:~$ cd Documents
+ubuntu@ip-172-31-33-219:~/Documents$ pwd
+/home/ubuntu/Documents
+ubuntu@ip-172-31-33-219:~/Documents$ cd ../projects/
+ubuntu@ip-172-31-33-219:~/projects$ pwd
+/home/ubuntu/projects
+ubuntu@ip-172-31-33-219:~/projects$ cd ~
+ubuntu@ip-172-31-33-219:~$ cd ../../var/log
+ubuntu@ip-172-31-33-219:/var/log$ pwd
+/var/log
+```
+
+---
+
+## Step 4.8: Clear the Screen and View Command History
+
+```bash
+$ history | tail -n 6
+   67  pwd 
+   68  cd ~ 
+   69  cd ../../var/log
+   70  pwd 
+   71  clear 
+   72  history | tail -n 6
+```
+
+`clear` removes old output from the screen and prints nothing. `history` lists the commands you ran before, numbered from the oldest.
