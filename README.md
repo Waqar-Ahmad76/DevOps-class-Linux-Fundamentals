@@ -138,3 +138,136 @@ ubuntu
 $ which apt dnf yum
 /usr/bin/apt
 ```
+
+# Task 2: Explore the Linux File System Hierarchy
+
+---
+
+## Step 2.1: List the Root Directory
+
+```bash
+$ ls /
+bin  boot  dev  etc  home  lib  lib64  lost+found  media  mnt  opt  proc  root  run  sbin  snap  srv  sys  tmp  usr  var
+```
+
+---
+
+## Step 2.2: Prove That Storage Is Mounted Inside the Tree
+
+```bash
+$ df -h /
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/root       6.7G  2.0G  4.7G  31% /
+```
+
+```bash
+$ findmnt /
+TARGET SOURCE         FSTYPE OPTIONS
+/      /dev/nvme0n1p1 ext4   rw,relatime,discard,errors=remount-ro,commit=30
+```
+
+---
+
+## Step 2.3: Visit `/home` and `/root`
+
+```bash
+$ ls /home
+ubuntu
+
+$echo$HOME
+/home/ubuntu
+
+$ sudo ls -ld /root
+drwx------ 4 root root 4096 Dec  4 19:26 /root
+```
+
+---
+
+## Step 2.4: Visit `/etc` and `/var`
+
+```bash
+$ ls /etc | head -n 5
+ModemManager
+PackageKit
+X11
+acpi
+adduser.conf
+```
+
+```bash
+$ ls /var/log | head -n 5
+README
+alternatives.log
+amazon
+apport.log
+apt
+```
+
+---
+
+## Step 2.5: Visit `/bin` and `/usr`
+
+```bash
+$ ls -ld /bin
+lrwxrwxrwx 1 root root 7 Apr 20  2026 /bin -> usr/bin
+```
+
+```bash
+$ ls /bin | head -n 5
+3cpio
+VGAuthService
+[
+aa-enabled
+aa-exec
+```
+
+```bash
+$ ls /usr
+bin  games  include  lib  lib64  libexec  local  sbin  share  src
+```
+
+---
+
+## Step 2.6: Visit `/boot`, `/dev`, `/tmp`, `/mnt`, and `/opt`
+
+```bash
+$ ls /boot | head -n 3
+System.map-7.0.0-1018-aws
+config-7.0.0-1018-aws
+efi
+```
+
+```bash
+$ ls /dev | head -n 3
+autofs
+block
+btrfs-control
+```
+
+```bash
+$ ls -A /mnt
+
+$ ls -ld /mnt
+drwxr-xr-x 2 root root 4096 Nov 27 05:16 /mnt
+
+$ ls -ld /tmp
+drwxrwxrwt 12 root root 240 Dec  4 19:32 /tmp
+
+$ ls /opt
+```
+
+---
+
+## Step 2.7: Follow the Slide's Practical Example
+
+```bash
+$ cd /etc
+ubuntu@ip-172-31-33-219:/etc$ pwd
+/etc
+ubuntu@ip-172-31-33-219:/etc$ cd /var/log
+ubuntu@ip-172-31-33-219:/var/log$ pwd
+/var/log
+ubuntu@ip-172-31-33-219:/var/log$ cd
+ubuntu@ip-172-31-33-219:~$ pwd
+/home/ubuntu
+```
