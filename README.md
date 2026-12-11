@@ -742,3 +742,140 @@ ls: cannot access 'scratch': No such file or directory
 $ ls
 backup  file1.txt  projects  renamed.txt
 ```
+
+
+# Task 6: View, Edit and Search Files
+
+## Step 6.1: Create a 25-line sample log
+
+```bash
+$ seq 1 25 | sed 's/^/Log entry /' > logfile.txt
+ubuntu@ip-172-31-40-196:~/linux_lab$ wc -l logfile.txt
+25 logfile.txt
+```
+
+## Step 6.2: Display a whole file with `cat`
+
+```bash
+$ cat file1.txt
+This is file1.
+Practicing Linux file management.
+```
+
+## Step 6.3: Page through a large file with `less`
+
+```bash
+~/linux_lab$ less logfile.txt
+```
+
+## Step 6.4: Show the start and end of a file with `head` and `tail`
+
+```bash
+$ head -n 5 logfile.txt
+Log entry 1
+Log entry 2
+Log entry 3
+Log entry 4
+Log entry 5
+ubuntu@ip-172-31-40-196:~/linux_lab$ tail -n 3 logfile.txt
+Log entry 23
+Log entry 24
+Log entry 25
+```
+
+```bash
+$ tail -n 20 logfile.txt
+Log entry 6
+Log entry 7
+Log entry 8
+Log entry 9
+Log entry 10
+Log entry 11
+Log entry 12
+Log entry 13
+Log entry 14
+Log entry 15
+Log entry 16
+Log entry 17
+Log entry 18
+Log entry 19
+Log entry 20
+Log entry 21
+Log entry 22
+Log entry 23
+Log entry 24
+Log entry 25
+```
+
+## Step 6.5: Monitor a log live with `tail -f`
+
+<img width="1920" height="1080" alt="image" src="https://github.com/user-attachments/assets/607dce6a-f3a7-460c-b38c-968665df64ed" />
+
+<img width="1920" height="1080" alt="image" src="https://github.com/user-attachments/assets/7ca9c3a5-89f1-492e-975c-4c6efd1aa9a1" />
+
+After running the `logger` command:
+
+<img width="1920" height="1080" alt="image" src="https://github.com/user-attachments/assets/13e6b126-b72c-4a64-9ab3-d5f4d1a5be40" />
+
+## Step 6.6: Edit with Nano (slide practical example)
+
+<img width="1920" height="1080" alt="image" src="https://github.com/user-attachments/assets/f650d675-b670-4ea3-bd2f-7dbdc42fc38a" />
+
+### Searching in Nano
+
+<img width="1920" height="1080" alt="image" src="https://github.com/user-attachments/assets/1fbc4682-277a-486a-9495-3e56f0a85b1b" />
+
+### Ctrl + K
+
+<img width="1920" height="1080" alt="image" src="https://github.com/user-attachments/assets/12996880-7bf5-431a-91f0-8a52e4836596" />
+
+### Ctrl + U
+
+<img width="1920" height="1080" alt="image" src="https://github.com/user-attachments/assets/9acf0331-8649-4641-ab75-d93970886f69" />
+
+### Reading the Help page
+
+<img width="1920" height="1080" alt="image" src="https://github.com/user-attachments/assets/31a67d62-ca0b-4373-8d4a-cf18dbd53147" />
+
+## Step 6.7: Edit with Vim and its three modes
+
+<img width="1920" height="1080" alt="image" src="https://github.com/user-attachments/assets/d0cf6363-85b2-43ff-ad70-f641fa24578f" />
+
+### Create, save and quit
+
+<img width="1920" height="1080" alt="image" src="https://github.com/user-attachments/assets/9904028b-ee69-4ddb-8887-ca7274309244" />
+
+### Normal mode
+
+<img width="1920" height="1080" alt="image" src="https://github.com/user-attachments/assets/8d52830e-bca5-4ccc-a612-2d1bfd88de8b" />
+
+### Saving
+
+<img width="1920" height="1080" alt="image" src="https://github.com/user-attachments/assets/957e085b-ef2a-4c4a-9f28-d6f3c8e80347" />
+
+### Practise quitting without saving
+
+<img width="1920" height="1080" alt="image" src="https://github.com/user-attachments/assets/a35b20ff-be0b-4561-8383-d0754c4109d7" />
+
+```bash
+$ cat vim_notes.txt
+Learning Vim mode
+```
+
+## Step 6.8: Search with `find`
+
+<img width="1920" height="1080" alt="image" src="https://github.com/user-attachments/assets/f26b18ea-442f-4784-816c-311365b30fb0" />
+
+## Step 6.9: Search with `locate` and understand the difference
+
+<img width="1920" height="1080" alt="image" src="https://github.com/user-attachments/assets/e9538c90-e49c-4682-b030-6bebb9d1336a" />
+
+<img width="1920" height="1080" alt="image" src="https://github.com/user-attachments/assets/809ec15a-fbe9-4f91-9d9b-e8359adaef24" />
+
+
+
+
+
+
+
+
