@@ -548,3 +548,197 @@ $ history | tail -n 6
 ```
 
 `clear` removes old output from the screen and prints nothing. `history` lists the commands you ran before, numbered from the oldest.
+
+
+# Task 5: Practical Lab – Create, Copy, Move, Rename and Delete Files
+
+## Step 5.1: Create a project directory
+
+```bash
+ubuntu@ip-172-31-40-196:~$ cd ~
+ubuntu@ip-172-31-40-196:~$ mkdir linux_lab
+ubuntu@ip-172-31-40-196:~$ cd linux_lab
+ubuntu@ip-172-31-40-196:~/linux_lab$ pwd
+/home/ubuntu/linux_lab
+ubuntu@ip-172-31-40-196:~/linux_lab$ ^C
+ubuntu@ip-172-31-40-196:~/linux_lab$
+```
+
+## Step 5.2: Create empty files with `touch`
+
+```bash
+$ touch file1.txt file2.txt
+ubuntu@ip-172-31-40-196:~/linux_lab$ ls
+file1.txt  file2.txt
+```
+
+```bash
+$ ls -l file1.txt
+-rw-rw-r-- 1 ubuntu ubuntu 0 Dec 11 13:11 file1.txt
+ubuntu@ip-172-31-40-196:~/linux_lab$ sleep 60
+ubuntu@ip-172-31-40-196:~/linux_lab$ touch file1.txt
+ubuntu@ip-172-31-40-196:~/linux_lab$ ls -l file1.txt
+-rw-rw-r-- 1 ubuntu ubuntu 0 Dec 11 13:13 file1.txt
+```
+
+## Step 5.3: Create directories with `mkdir`
+
+```bash
+$ mkdir backup
+ubuntu@ip-172-31-40-196:~/linux_lab$ mkdir folder1 folder2 folder3
+ubuntu@ip-172-31-40-196:~/linux_lab$ ls
+backup  file1.txt  file2.txt  folder1  folder2  folder3
+```
+
+## Step 5.4: Create nested directories with `mkdir -p`
+
+```bash
+$ mkdir projects2/linux/week1
+mkdir: No such file or directory
+ubuntu@ip-172-31-40-196:~/linux_lab$ mkdir -p projects/linux/week1
+ubuntu@ip-172-31-40-196:~/linux_lab$ ls -R projects
+projects:
+linux
+
+projects/linux:
+week1
+
+projects/linux/week1:
+```
+
+## Step 5.5: Add content with Nano
+
+```bash
+$ nano file1.txt
+ubuntu@ip-172-31-40-196:~/linux_lab$ cat file1.txt
+This is file1.
+Practicing Linux file management.
+```
+
+## Step 5.6: Copy files and directories with `cp`
+
+```bash
+$ cp file1.txt backup/
+ubuntu@ip-172-31-40-196:~/linux_lab$ ls backup
+file1.txt
+ubuntu@ip-172-31-40-196:~/linux_lab$ cp file1.txt file1_copy.txt
+ubuntu@ip-172-31-40-196:~/linux_lab$ cp file1.txt file2.txt /home/ubuntu/Documents/
+cp: target '/home/ubuntu/Documents/': No such file or directory
+ubuntu@ip-172-31-40-196:~/linux_lab$ ls ubuntu
+ls: cannot access 'ubuntu': No such file or directory
+ubuntu@ip-172-31-40-196:~/linux_lab$ ls
+backup  file1.txt  file1_copy.txt  file2.txt  folder1  folder2  folder3  projects
+ubuntu@ip-172-31-40-196:~/linux_lab$ ls /home/ubuntu
+linux_lab
+```
+
+```bash
+cp file1.txt backup/
+ubuntu@ip-172-31-40-196:~/linux_lab$ ls backup
+file1.txt
+ubuntu@ip-172-31-40-196:~/linux_lab$ cp file1.txt file1_copy.txt
+ubuntu@ip-172-31-40-196:~/linux_lab$ cp file1.txt file2.txt /home/ubuntu/Documents/
+cp: target '/home/ubuntu/Documents/': No such file or directory
+ubuntu@ip-172-31-40-196:~/linux_lab$ ls ubuntu
+ls: cannot access 'ubuntu': No such file or directory
+ubuntu@ip-172-31-40-196:~/linux_lab$ ls
+backup  file1.txt  file1_copy.txt  file2.txt  folder1  folder2  folder3  projects
+ubuntu@ip-172-31-40-196:~/linux_lab$ ls /home/ubuntu
+linux_lab
+ubuntu@ip-172-31-40-196:~/linux_lab$ mkdir /home/ubuntu/Documents
+ubuntu@ip-172-31-40-196:~/linux_lab$ cp file1.txt file2.txt /home/ubuntu/Documents/
+ubuntu@ip-172-31-40-196:~/linux_lab$ ls /home/ubuntu/Documents
+file1.txt  file2.txt
+```
+
+Copying a directory needs the recursive option `-r`:
+
+```bash
+$ cp projects projects_backup
+cp: -r not specified; omitting directory 'projects'
+ubuntu@ip-172-31-40-196:~/linux_lab$ cp -r projects projects_backup
+ubuntu@ip-172-31-40-196:~/linux_lab$ ls
+backup  file1.txt  file1_copy.txt  file2.txt  folder1  folder2  folder3  projects  projects_backup
+ubuntu@ip-172-31-40-196:~/linux_lab$ cat file1.txt
+This is file1.
+Practicing Linux file management.
+```
+
+## Step 5.7: Rename and move files with `mv`
+
+```bash
+$ mv file2.txt renamed.txt
+ubuntu@ip-172-31-40-196:~/linux_lab$ mv file1_copy.txt backup/
+ubuntu@ip-172-31-40-196:~/linux_lab$ mv ~/notes.txt ~/Documents/
+mv: cannot stat '/home/ubuntu/notes.txt': No such file or directory
+ubuntu@ip-172-31-40-196:~/linux_lab$ ls
+backup  file1.txt  folder1  folder2  folder3  projects  projects_backup  renamed.txt
+ubuntu@ip-172-31-40-196:~/linux_lab$ ls backup/file1
+ls: cannot access 'backup/file1': No such file or directory
+ubuntu@ip-172-31-40-196:~/linux_lab$ ls backup/
+file1.txt  file1_copy.txt
+ubuntu@ip-172-31-40-196:~/linux_lab$ ls ~/Documents
+file1.txt  file2.txt
+```
+
+## Step 5.8: Display the content and search for the file
+
+```bash
+$ cat file1.txt
+This is file1.
+Practicing Linux file management.
+ubuntu@ip-172-31-40-196:~/linux_lab$ find . -name "file1.txt"
+./file1.txt
+./backup/file1.txt
+```
+
+## Step 5.9: Delete files and directories safely
+
+```bash
+$ touch temp1.txt temp2.txt
+ubuntu@ip-172-31-40-196:~/linux_lab$ rm temp1.txt temp2.txt
+ubuntu@ip-172-31-40-196:~/linux_lab$ rm temp1.txt temp2.txt
+rm: cannot remove 'temp1.txt': No such file or directory
+rm: cannot remove 'temp2.txt': No such file or directory
+ubuntu@ip-172-31-40-196:~/linux_lab$ ls
+backup  file1.txt  folder1  folder2  folder3  projects  projects_backup  renamed.txt
+ubuntu@ip-172-31-40-196:~/linux_lab$ touch temp1.txt temp2.txt
+ubuntu@ip-172-31-40-196:~/linux_lab$ rm temp1.txt temp2.txt
+ubuntu@ip-172-31-40-196:~/linux_lab$ rmdir folder1 folder2 folder3
+ubuntu@ip-172-31-40-196:~/linux_lab$ rmdir backup
+rmdir: failed to remove 'backup': Directory not empty
+ubuntu@ip-172-31-40-196:~/linux_lab$ rm projects_backup
+rm: cannot remove 'projects_backup': Is a directory
+ubuntu@ip-172-31-40-196:~/linux_lab$ rm -r projects_backup
+ubuntu@ip-172-31-40-196:~/linux_lab$ ls
+backup  file1.txt  projects  renamed.txt
+```
+
+Ask for confirmation with `-i`:
+
+```bash
+$ touch temp3.txt
+ubuntu@ip-172-31-40-196:~/linux_lab$ rm -i temp3.txt
+rm: remove regular empty file 'temp3.txt'? y
+ubuntu@ip-172-31-40-196:~/linux_lab$ ls
+backup  file1.txt  projects  renamed.txt
+ubuntu@ip-172-31-40-196:~/linux_lab$
+```
+
+Testing `rm -rf` only on a throw-away directory:
+
+```bash
+$ mkdir -p scratch/a/b
+ubuntu@ip-172-31-40-196:~/linux_lab$ ls scratch
+a
+ubuntu@ip-172-31-40-196:~/linux_lab$ rm -rf scratch
+ubuntu@ip-172-31-40-196:~/linux_lab$ ls scratch
+ls: cannot access 'scratch': No such file or directory
+```
+
+## Checkpoint
+
+```bash
+$ ls
+backup  file1.txt  projects  renamed.txt
+```
