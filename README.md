@@ -873,6 +873,51 @@ Learning Vim mode
 <img width="1920" height="1080" alt="image" src="https://github.com/user-attachments/assets/809ec15a-fbe9-4f91-9d9b-e8359adaef24" />
 
 
+# Task 7: Account Types, User Information Files, sudo and su
+
+## Step 7.1: Identify the current user and the root user
+
+<img width="1920" height="1080" alt="image" src="https://github.com/user-attachments/assets/6d3397ce-c9ba-4c60-823d-4c116e78e0ec" />
+
+## Step 7.2: Compare the three account types
+
+<img width="1015" height="325" alt="image" src="https://github.com/user-attachments/assets/b830d496-c91f-4968-af93-d517c38256a4" />
+
+<img width="1015" height="325" alt="image" src="https://github.com/user-attachments/assets/a4e786d5-056e-42a9-a719-0257a5961123" />
+
+## Step 7.3: Read `/etc/passwd`
+
+<img width="1015" height="192" alt="image" src="https://github.com/user-attachments/assets/d81b76fe-3dc9-4f4c-a4b8-c49ccd3d70fd" />
+
+## Step 7.4: Read `/etc/shadow` (restricted) and `/etc/group`
+
+<img width="837" height="355" alt="image" src="https://github.com/user-attachments/assets/a9b172e9-1f02-4bd2-88f1-6a1c2f74e31c" />
+
+## Step 7.5: Prepare a recovery plan before touching these files
+
+```bash
+$ sudo cp -p /etc/passwd /tmp/passwd.backup
+ubuntu@ip-172-31-40-196:~/linux_lab$ ls -l /tmp/passwd.backup
+-rw-r--r-- 1 root root 1741 Dec 11 13:05 /tmp/passwd.backup
+```
+
+## Step 7.6: Run one command with administrative rights (`sudo`)
+
+<img width="1285" height="417" alt="image" src="https://github.com/user-attachments/assets/824afba6-36b5-4583-804c-44a7eaa95be0" />
+
+## Step 7.7: Switch accounts with `su` and open a root shell with `sudo -i`
+
+<img width="1285" height="403" alt="image" src="https://github.com/user-attachments/assets/c7aa4b32-e4a0-42f5-ae38-61ff9228e714" />
+
+<img width="1285" height="157" alt="image" src="https://github.com/user-attachments/assets/ed468d54-455b-4b4c-ae07-40ee1c544334" />
+
+
+
+
+
+
+
+
 
 
 
