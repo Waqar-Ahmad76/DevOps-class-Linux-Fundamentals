@@ -1,0 +1,100 @@
+    8  ls -A /home/hamza
+    9  sudo passwd hamza
+   10  sudo adduser sara
+   11  sudo usermod -s /bin/bash hamza
+   12  getent passwd hamza
+   13  su - hamza
+   14  sudo passwd -l hamza
+   15  sudo passwd -S hamza
+   16  su - hamza
+   17  sudo passwd -u hamza
+   18  sudo passwd -S hamza
+   19  sudo chage -l hamza
+   20  sudo chage -M 90 hamza
+   21  sudo chage -l hamza | head -n 3
+   22  ps -u sara
+   23  sudo find / -xdev -user sara 2>/dev/null | head -n 4
+   24  sudo userdel -r sara
+   25  getent passwd sara
+   26  ls -d /home/sara
+   27  getent passwd hamza
+   28  sudo chage -l hamza
+   29  getent passwd sara 
+   30  groups
+   31  getent group sudo
+   32  sudo adduser student1
+   33  sudo groupadd developers
+   34  getent group developers
+   35  sudo usermod -aG developers student1
+   36  id student1
+   37  groups student1
+   38  sudo usermod -aG developers hamza
+   39  getent group developers
+   40  sudo usermod -aG users student1
+   41  id student1
+   42  sudo usermod -G developers student1
+   43  id student1
+   44  sudo passwd student1
+   45  sudo chage -l student1 | head -n 3
+   46  sudo usermod -aG developers ubuntu
+   47  groups
+   48  groups ubuntu
+   49  exit
+   50  groups
+   51  sudo gpasswd -d student1 developers
+   52  groups student1
+   53  sudo groupadd testers
+   54  sudo groupmod -n qa testers
+   55  getent group qa
+   56  sudo groupdel qa
+   57  getent group qa
+   58  getent group developers 
+   59  groups
+   60  mkdir ~/permlab
+   61  cd ~/permlab
+   62  echo "Linux permissions lab" > notes.txt
+   63  echo 'echo "Script is running"' > script.sh
+   64  mkdir projects
+   65  ls -l
+   66  Step 10.2: Read the ownership and permission string
+   67  ls -l notes.txt
+   68  stat -c '%A %a %U %G %n' notes.txt
+   69  ./script.sh
+   70  chmod u+x script.sh
+   71  ls -l script.sh
+   72  ./script.sh
+   73  chmod 755 script.sh
+   74  chmod 644 notes.txt
+   75  ls -l notes.txt script.sh
+   76  chmod g+w notes.txt
+   77  chmod o-r notes.txt
+   78  ls -l notes.txt
+   79  stat -c '%A %a %n' notes.txt
+   80  chmod u-x projects
+   81  cd projects
+   82  chmod u+x projects
+   83  cd projects
+   84  pwd
+   85  cd ..
+   86  mkdir -p projects/app/src
+   87  touch projects/app/src/main.py
+   88  chmod -R 755 projects/
+   89  ls -lR projects
+   90  sudo chown hamza notes.txt
+   91  ls -l notes.txt
+   92  sudo chown hamza:developers script.sh
+   93  ls -l script.sh
+   94  sudo chown -R hamza:developers projects/
+   95  ls -ld projects projects/app
+   96  sudo chgrp developers notes.txt
+   97  ls -l notes.txt
+   98  sudo chgrp -R developers projects/
+   99  sudo mkdir -p /srv/project
+  100  sudo chown -R root:developers /srv/project
+  101  sudo chmod -R 775 /srv/project
+  102  ls -ld /srv/project
+  103  touch /srv/project/index.html
+  104  sudo -u hamza touch /srv/project/hamza.html
+  105  sudo -u student1 touch /srv/project/fail.html
+  106  ls -l /srv/project
+  107  history | tail -n 100 > ~/class2_commands.txt
