@@ -911,6 +911,93 @@ ubuntu@ip-172-31-40-196:~/linux_lab$ ls -l /tmp/passwd.backup
 
 <img width="1285" height="157" alt="image" src="https://github.com/user-attachments/assets/ed468d54-455b-4b4c-ae07-40ee1c544334" />
 
+Task 8: Create, Modify, Secure and Delete User Accounts
+Step 8.1: Create a user with useradd
+<img width="756" height="244" alt="image" src="https://github.com/user-attachments/assets/9ea79dba-4cba-434c-8f3d-808640f28fb5" />
+Step 8.2: Recreate the user with a home directory (useradd -m)
+<img width="756" height="217" alt="image" src="https://github.com/user-attachments/assets/02ecc312-aa05-4e2c-80fe-675e132d7af2" />
+Step 8.3: Set the password
+<img width="756" height="156" alt="image" src="https://github.com/user-attachments/assets/c205057b-26bf-4931-993d-e4c555504f88" />
+Step 8.4: Create a user with adduser
+<img width="757" height="609" alt="image" src="https://github.com/user-attachments/assets/fc95d937-f935-44ba-9457-5e7576d24bb0" />
+Step 8.5: Modify a user with usermod
+<img width="757" height="136" alt="image" src="https://github.com/user-attachments/assets/8baea30c-b6bb-48fd-9fac-7a11977aac2b" />
+
+Step 8.6: Switch to the new user with su - hamza
+<img width="613" height="304" alt="image" src="https://github.com/user-attachments/assets/112c4d06-c5ee-4b76-b6e2-0884e2c12aa7" />
+Step 8.7: Change, lock and unlock passwords with passwd
+<img width="765" height="373" alt="image" src="https://github.com/user-attachments/assets/fe876991-383e-467b-a8ab-f4206f3926c3" />
+
+
+Lock and unlock the account as an administrator:
+<img width="910" height="411" alt="image" src="https://github.com/user-attachments/assets/4f12b9fe-62ec-41c4-a5a3-d9a027c17318" />
+
+Step 8.8: Apply a password expiry policy with chage
+<img width="910" height="411" alt="image" src="https://github.com/user-attachments/assets/65a7cf5b-0b03-4f3b-ab3b-5baf70822c90" />
+
+
+Step 8.9: Delete a user safely with userdel
+<img width="999" height="385" alt="image" src="https://github.com/user-attachments/assets/98c41446-c796-474f-b115-c07a9feead0c" />
+Checkpoint:
+<img width="999" height="357" alt="image" src="https://github.com/user-attachments/assets/e6279231-2424-4a94-a518-aeb8c3ea9524" />
+Task 9: Practical Lab – User and Group Management
+Step 9.1: Check existing groups
+<img width="999" height="241" alt="image" src="https://github.com/user-attachments/assets/7568db28-766e-455d-9e0c-dcf92d890b45" />
+Step 9.2: Lab Step 1 – Create a user
+<img width="676" height="387" alt="image" src="https://github.com/user-attachments/assets/9e65f076-3ef4-4f40-81c2-6c69d0485cce" />
+Step 9.3: Lab Step 2 – Create a group (groupadd)
+<img width="676" height="142" alt="image" src="https://github.com/user-attachments/assets/0d866811-66e7-42e0-bd0f-b325815ac1d8" />
+Step 9.4: Lab Steps 3 and 4 – Add a user to the group and verify
+<img width="1107" height="273" alt="image" src="https://github.com/user-attachments/assets/46eb8502-995b-4d6f-834b-aa2a704733c0" />
+Step 9.5: See why -aG matters
+<img width="1107" height="228" alt="image" src="https://github.com/user-attachments/assets/a6bc72b5-fbb8-40e1-8c39-77e9d4c4b163" />
+Step 9.6: Lab Steps 5 and 6 – Change the password and check expiration
+<img width="1107" height="439" alt="image" src="https://github.com/user-attachments/assets/1b7728ff-b89b-49fb-97b5-8a9adfe15df1" />
+Step 9.7: Group membership applies after a new login
+<img width="1107" height="193" alt="image" src="https://github.com/user-attachments/assets/aa0ad931-867d-4886-ac81-f94f4d0284f5" />
+Logging out and in again:
+<img width="1473" height="867" alt="image" src="https://github.com/user-attachments/assets/3fee03e7-cdad-4b47-b0b8-fd0c2c54208d" />
+Step 9.8: Lab Step 7 – Remove a user from a group
+<img width="805" height="160" alt="image" src="https://github.com/user-attachments/assets/fdd2e34f-0a62-4758-874d-6d340fb3fd3e" />
+Step 9.9: Rename and delete a group (groupmod, groupdel)
+<img width="805" height="222" alt="image" src="https://github.com/user-attachments/assets/35566a8e-6014-40f4-b8b8-f0f6ac433e14" />
+Checkpoint:
+<img width="805" height="189" alt="image" src="https://github.com/user-attachments/assets/cfb471b1-f46c-488f-b755-81b38959d98a" />
+Task 10: File Ownership, Permissions, chmod, chown and chgrp
+Step 10.1: Prepare the lab files
+<img width="979" height="327" alt="image" src="https://github.com/user-attachments/assets/ad0d8763-2483-45b3-adb2-372f1831d190" />
+Step 10.2: Read the ownership and permission string
+<img width="979" height="159" alt="image" src="https://github.com/user-attachments/assets/139f3a92-cd03-44a9-a4e8-60beeb08334e" />
+Step 10.3: Convert between symbolic and numeric notation
+Symbolic	Owner	Group	Others	Numeric
+rwxr-xr-x	4+2+1 = 7	4+0+1 = 5	4+0+1 = 5	755
+rw-r--r--	4+2 = 6	4	4	644
+rw-rw-r--	4+2 = 6	4+2 = 6	4	664
+rwx------	7	0	0	700
+Step 10.4: Change permissions with chmod
+<img width="979" height="102" alt="image" src="https://github.com/user-attachments/assets/7cfc0c3e-a23f-487e-9c3b-2896a3051850" />
+Adding Persmissions to execute:
+<img width="672" height="195" alt="image" src="https://github.com/user-attachments/assets/b085a6b5-7b96-4dc4-9cae-0806cfa9efc7" />
+Setting exact permissions using the numeric method:
+<img width="763" height="195" alt="image" src="https://github.com/user-attachments/assets/5bada499-66b4-4d0e-a5d2-2217cf51bcac" />
+755 lets the owner read, write and execute, while group and others can read and execute. 644 lets the owner read and write, while group and others can only read.
+Adjusting single categories with the symbolic method:
+<img width="814" height="213" alt="image" src="https://github.com/user-attachments/assets/52771f8f-7b39-4dde-aff7-530f5eb53e76" />
+On a directory, the execute permission means permission to enter and traverse it:
+<img width="814" height="276" alt="image" src="https://github.com/user-attachments/assets/3afa14a0-04c7-43a1-aaf9-94d811cc8f40" />
+Step 10.5: Change permissions recursively (chmod -R)
+<img width="814" height="469" alt="image" src="https://github.com/user-attachments/assets/10c8ba3a-8dc0-4454-8d0e-0786eb78f00a" />
+Step 10.6: Change the owner with chown
+<img width="930" height="336" alt="image" src="https://github.com/user-attachments/assets/682a372c-b977-4d61-abd5-305b8ec45cdd" />
+Step 10.7: Change the group with chgrp
+<img width="930" height="162" alt="image" src="https://github.com/user-attachments/assets/385f3bfc-06dc-4698-8ad7-213a8e26ce8c" />
+Step 10.8: Real-world example – a shared directory for the developers group
+<img width="976" height="423" alt="image" src="https://github.com/user-attachments/assets/092560f0-0623-48e3-aba1-94c687931796" />
+Cleaning the lab:
+<img width="1578" height="672" alt="image" src="https://github.com/user-attachments/assets/c2d69624-fc2d-4849-acb1-fa9b427400ba" />
+
+
+
 
 
 
