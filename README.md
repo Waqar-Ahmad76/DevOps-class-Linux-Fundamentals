@@ -1,3 +1,6 @@
+**LinkedIn Post** [Here](https://lnkd.in/p/d3eu4DsN)
+
+
 # Task 1: Identify Your Linux System, Distribution, and Architecture
 
 **Objective:** Prove that your machine runs Linux, name its distribution and kernel, and map each layer of the Linux architecture to a real command or file.
